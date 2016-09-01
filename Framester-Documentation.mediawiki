@@ -1,0 +1,185 @@
+== Framester ==
+
+Framester is a hub between FrameNet, WordNet, VerbNet, BabelNet, DBpedia, Yago, DOLCE-Zero, as well as other resources. Framester does not simply creates a strongly connected knowledge graph, but also applies a rigorous formal treatment for Fillmore's frame semantics, enabling full-fledged OWL querying and reasoning on the created joint frame-based knowledge graph. The figure shows all the structure of Framester.
+
+== BabelNet to FrameNet Mappings ==
+
+The mappings from word senses to FrameNet frames can be obtained using "skos:closeMatch". Different profiles are accessible through their named graphs.
+
+
+{| class="wikitable"
+|-
+! Profile
+! Named Graph
+|-
+| FrameNet
+| fn2bnFprofile
+|-
+| Base
+| fn2bnBase
+|-
+| Direct
+| fn2bnDirectX
+|-
+| Transitive
+| fn2bnTransX
+|-
+| FrameBase
+| fn2bnFrameBase
+|-
+| eXtended WordFrameNet
+| fn2bnXWFN
+|}
+
+Following is the query which extracts FrameNet frames associated to the word sense "http://babelnet.org/rdf/s00087679v" for the word "Enter" from the Profile-F.
+
+ PREFIX fn: <http://www.ontologydesignpatterns.org/ont/framenet/tbox/> 
+ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+ PREFIX skos: <http://www.w3.org/2004/02/skos/core#> 
+ SELECT DISTINCT ?s 
+ FROM <fn2bnFprofile> 
+ WHERE { 
+ ?s skos:closeMatch <http://babelnet.org/rdf/s00087679v>  }
+
+== Accessing Frame Relations ==
+
+
+FrameNet defines several relations between frames which can be access through the following predicates: inheritsFrom, isCausativeOf, isInchoativeOf, isInheritedBy, isPerspectivizedIn, isPrecededBy, isUsedBy, perspectiveOn, hasCausative. Following is the query obtaining the frames which are causative of the frame "Apply_heat".
+
+ PREFIX fnt: <http://www.ontologydesignpatterns.org/ont/framenet/tbox/>
+ PREFIX fna: <http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/>
+ SELECT DISTINCT ?frame
+ WHERE { fna:Apply_heat fnt:isCausativeOf ?frame }
+
+== Framester Role Data ==
+
+It contains the materialized subsumption taxonomy of FrameNet, also including the SuperFe relations from FrameNet, and the GenericFE abstracted from frame elements. Three categories of generic roles of Framester's core frames are defined i.e., "necessaryRole", "optionalRole" and "externalRole". Each frame Following SPARQL Query lists down all the necessary roles of the FrameNet frame "AbsorbHeat".
+
+ PREFIX core: <http://www.ontologydesignpatterns.org/ont/framester/data/framestercore.ttl#>
+ PREFIX framester: <http://www.ontologydesignpatterns.org/ont/framester/framester.owl#>
+ SELECT DISTINCT ?roles
+ WHERE { 
+ core:AbsorbHeat framester:necessaryRole ?roles 
+ }
+
+== Mappings to DBpedia ==
+
+Framester defines links between FrameNet frames passing through Synsets. Following is the query for retrieving DBpedia resources connected to the Frame "Text". 
+
+ SELECT DISTINCT ?frame ?dbr 
+ WHERE { 
+ ?dbr a ?synset . 
+ ?frame skos:closeMatch ?synset . 
+ ?frame a fn15schema:Frame . 
+ FILTER (?frame = <http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Text>)
+ }
+
+== Mappings to DOLCE-Zero ==
+
+A linking between FrameNet frames and DOLCE-Zero classes, passing through noun synsets. Passing through adverb synsets, links between FrameNet frames and DOLCE-Zero Quality class can be accessed. Moreover, new quality subclasses might be discovered based on frames. Finally, a linking between FrameNet frames and Supersenses (lexical names), passing through verb synsets is also accessible. The following query passed through noun synset "juice" gets the FrameNet frames and DOLCE-Zero classes.
+
+ PREFIX fn: <http://www.ontologydesignpatterns.org/ont/framenet/tbox/>
+ PREFIX wn30: <http://www.ontologydesignpatterns.org/ont/wn/wn30/instances/>
+ SELECT DISTINCT ?frame ?dulclass
+ FROM <http://www.ontologydesignpatterns.org/ont/framenet/fn2wn/fn2d0basenoun.ttl>
+ WHERE { ?s fn:forSynset wn30:synset-juice-noun-1 .
+ ?s fn:onFrame ?frame .
+ ?s fn:hasFoundational ?dulclass .
+ }
+
+== Mood Mappings ==
+
+A safe refactoring of DepecheMood lemmas as WordNet wordsenses. It keeps the mood mappings along with their scores. The scores are based on several different moods such as ANNOYED, AFRAID, AMUSED, ANGRY, DONT_CARE, HAPPY, INSPIRED, SAD. Following is the sample query getting all the synsets having happiness scores greater than 0.8.
+
+ SELECT DISTINCT ?frame ?score 
+ WHERE { 
+ ?synset depmood:AFRAIDscore ?score . 
+ ?frame skos:closeMatch ?synset . 
+ ?frame a fn15schema:Frame . 
+ FILTER (?frame = <http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Fear>)
+ }
+
+== DeepKnowNet ==
+
+DeepKnowNet is a topic-model based on deep-learning. It assigns appropriate word senses to large sets of topically related words acquired from the web, named TSWEB. The following SPARQL query gets topical association for the frame "FEAR".
+
+ SELECT DISTINCT ?topic ?frame ?synset
+ WHERE { 
+ ?topic deepknownet:topicallyAssociatedWith ?synset . 
+ ?frame skos:closeMatch ?synset . 
+ ?frame a fn15schema:Frame . 
+ FILTER (?frame = <http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Fear>)
+ }
+
+== CURL commands for Accessing Word Frame Disambiguation API ==
+
+JSON output of the FrameNet frames tagged can be obtained by the following curl command:
+
+ curl {URL-to-API} -d "data={Sentence}:{Profile}" -X PUT 
+
+Following are the suuported profiles with their keywords to be used:
+
+
+{| class="wikitable"
+|-
+! Profile
+! Keyword
+|-
+| FrameNet (F)
+| f
+|-
+| Base (B)
+| b
+|-
+| Direct (D)
+| d
+|-
+| Transitive (T)
+| t
+|-
+| FrameBase
+| framebase
+|-
+| eXtended WordFrameNet
+| xwfn
+|}
+
+
+
+URL-to-API="https://lipn.univ-paris13.fr/framester/en/wfd_json/sentence", sentence="Remember the milk", profile = "t"
+
+ curl https://lipn.univ-paris13.fr/framester/en/wfd_json/sentence -d "data=Remember the milk:t" -X PUT
+
+Output:
+
+ {
+  "Remember the milk": [
+    [
+      "word: Remember", 
+      "position: 0-8", 
+      "bnsense: http://babelnet.org/rdf/s00084413v", 
+      "frames: ['http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Remembering_experience', 
+                      'http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Remembering_information', 
+                      'http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Evoking', 
+                      'http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Memory', 
+                      'http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Remembering_to_do']", 
+      "profile: t"
+    ], 
+    [
+      "word: Remember the milk", 
+      "position: 0-17", 
+      "bnsense: http://babelnet.org/rdf/s00338040n", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: milk", 
+      "position: 13-17", 
+      "bnsense: http://babelnet.org/rdf/s00054996n", 
+      "frames: ['http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Food', 
+                      'http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Substance', 
+                      'http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Substance_by_phase']", 
+      "profile: t"
+    ]
+  ]
+ }
