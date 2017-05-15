@@ -18,12 +18,12 @@ WHERE{
 
 Following is the query which extracts FrameNet frames associated to the word sense "http://babelnet.org/rdf/s00087679v" for the word "Enter" from the Profile-F.
 
- PREFIX fn: <http://www.ontologydesignpatterns.org/ont/framenet/tbox/> 
- PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+ PREFIX bn: <http://babelnet.org/rdf/> 
  PREFIX skos: <http://www.w3.org/2004/02/skos/core#> 
+ PREFIX framester-data: <https://w3id.org/framester/data/> 
  SELECT DISTINCT ?s 
  WHERE { 
-   GRAPH  <https://w3id.org/framester/data/fn2bnFprofile> {?s skos:closeMatch <http://babelnet.org/rdf/s00087679v>}  
+   GRAPH  framester-data:fn2bnFprofile {?s skos:closeMatch bn:s00087679v}  
  }
 
 == Accessing Frame Relations ==
@@ -31,20 +31,22 @@ Following is the query which extracts FrameNet frames associated to the word sen
 
 FrameNet defines several relations between frames which can be access through the following predicates: inheritsFrom, isCausativeOf, isInchoativeOf, isInheritedBy, isPerspectivizedIn, isPrecededBy, isUsedBy, perspectiveOn, hasCausative. Following is the query obtaining the frames which are causative of the frame "Apply_heat".
 
- PREFIX fnt: <http://www.ontologydesignpatterns.org/ont/framenet/tbox/>
- PREFIX fna: <http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/>
+ PREFIX fn15schema:  <https://w3id.org/framester/framenet/tbox/>
+ PREFIX frame:   <https://w3id.org/framester/framenet/abox/frame/> 
  SELECT DISTINCT ?frame
- WHERE { fna:Apply_heat fnt:isCausativeOf ?frame }
+ WHERE { 
+  frame:Apply_heat fn15schema:isCausativeOf ?frame 
+ }
 
 == Framester Role Data ==
 
 It contains the materialized subsumption taxonomy of FrameNet, also including the SuperFe relations from FrameNet, and the GenericFE abstracted from frame elements. Three categories of generic roles of Framester's core frames are defined i.e., "necessaryRole", "optionalRole" and "externalRole". Each frame Following SPARQL Query lists down all the necessary roles of the FrameNet frame "AbsorbHeat".
 
- PREFIX core: <http://www.ontologydesignpatterns.org/ont/framester/data/framestercore.ttl#>
- PREFIX framester: <http://www.ontologydesignpatterns.org/ont/framester/framester.owl#>
+ PREFIX framestercore: <https://w3id.org/framester/data/framestercore/> 
+ PREFIX fschema: <https://w3id.org/framester/schema/> 
  SELECT DISTINCT ?roles
  WHERE { 
- core:AbsorbHeat framester:necessaryRole ?roles 
+  framestercore:AbsorbHeat fschema:necessaryRole ?roles 
  }
 
 == Mappings to DBpedia ==
