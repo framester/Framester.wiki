@@ -7,13 +7,14 @@ Framester is a hub between FrameNet, WordNet, VerbNet, BabelNet, DBpedia, Yago, 
 The mappings from word senses to FrameNet frames can be obtained using "skos:closeMatch". Different profiles are accessible through their named graphs (e.g. https://w3id.org/framester/data/fn2bnFprofile refers to the Framester's F-Profile mapping)
 The list of named graphs containing BabelNet to FrameNet mappings can be retrieved firing the following query.
 
-SELECT DISTINCT ?g ?o ?c WHERE{
+ SELECT DISTINCT ?g ?o ?c 
+ WHERE{
   GRAPH ?g {
     ?g a ?o
     OPTIONAL {?g rdfs:comment ?c}
   }
   FILTER(regex(str(?g),"fn2bn"))
-}
+ }
 
 Following is the query which extracts FrameNet frames associated to the word sense "http://babelnet.org/rdf/s00087679v" for the word "Enter" from the Profile-F.
 
