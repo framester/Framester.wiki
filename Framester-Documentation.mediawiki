@@ -2,6 +2,15 @@
 
 Framester is a hub between FrameNet, WordNet, VerbNet, BabelNet, DBpedia, Yago, DOLCE-Zero, as well as other resources. Framester does not simply creates a strongly connected knowledge graph, but also applies a rigorous formal treatment for Fillmore's frame semantics, enabling full-fledged OWL querying and reasoning on the created joint frame-based knowledge graph. The figure shows all the structure of Framester.
 
+== Framester high-level structure == 
+Framester is organized in named graphs. Each named graph contains a meaningful subset of the resource. Within the source files named graphs are typed as owl:Ontology. Each source file contains a graph declaration, a description (provided as rdfs:comment) and version information (i.e. owl:versionInfo); for example data/coreframerelations.ttl 
+
+ framester-data:coreframerelations rdf:type owl:Ontology ;
+  rdfs:comment """The core frame relations cloned from FrameNet 1.5.""" ;
+  owl:versionInfo """1.0, 19-04-2016 by Aldo Gangemi""" .
+
+The triples of the file coreframerelations.ttl are Uploaded on the named graph framester-data:coreframerelations.
+
 == BabelNet to FrameNet Mappings ==
 
 The mappings from word senses to FrameNet frames can be obtained using "skos:closeMatch". Different profiles are accessible through their named graphs (e.g. https://w3id.org/framester/data/fn2bnFprofile refers to the Framester's F-Profile mapping)
