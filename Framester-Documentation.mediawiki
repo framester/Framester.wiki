@@ -110,14 +110,14 @@ A safe refactoring of DepecheMood lemmas as WordNet wordsenses. It keeps the moo
  }
 == DeepKnowNet ==
 
-DeepKnowNet is a topic-model based on deep-learning. It assigns appropriate word senses to large sets of topically related words acquired from the web, named TSWEB. The following SPARQL query gets topical association for the frame "FEAR".
+DeepKnowNet is a topic-model based on deep-learning. It assigns appropriate word senses to large sets of topically related words acquired from the web, named TSWEB. The following SPARQL query gets topical association for the frame "Leadership".
  PREFIX fschema: <https://w3id.org/framester/schema/>
  PREFIX skos: <http://www.w3.org/2004/02/skos/core#> 
- PREFIX frame: <https://w3id.org/framester/framenet/abox/frame/> 
- SELECT DISTINCT ?topic ?frame ?synset
+ PREFIX frame:   <https://w3id.org/framester/framenet/abox/frame/>
+ SELECT DISTINCT ?topic ?synset
  WHERE { 
   ?topic fschema:topicallyAssociatedWith ?synset . 
-  frame:Fear skos:closeMatch ?synset . 
+  frame:Leadership skos:closeMatch ?synset . 
  }
 
 == CURL commands for Accessing Word Frame Disambiguation API ==
