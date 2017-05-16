@@ -51,50 +51,73 @@ It contains the materialized subsumption taxonomy of FrameNet, also including th
 
 == Mappings to DBpedia ==
 
-Framester defines links between FrameNet frames passing through Synsets. Following is the query for retrieving DBpedia resources connected to the Frame "Text". 
+Framester defines links between FrameNet frames passing through Synsets. 
+The following query can be used to retieve the named graphs containing the Mappaing of the DBpedia resources to Framester's frame.
 
+ SELECT DISTINCT ?g
+ WHERE{
+  GRAPH ?g {?s a ?o}
+  FILTER (regex(str(?g),"fn2dbr")|| regex(str(?g),"dbr2fn")) 
+ }
+
+Following is the query for retrieving DBpedia resources connected to the Frame "Text". 
+ 
+ PREFIX fschema: <https://w3id.org/framester/schema/>
+ PREFIX frame: <https://w3id.org/framester/framenet/abox/frame/> 
  SELECT DISTINCT ?frame ?dbr 
  WHERE { 
- ?dbr a ?synset . 
- ?frame skos:closeMatch ?synset . 
- ?frame a fn15schema:Frame . 
- FILTER (?frame = <http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Text>)
+  ?frame fschema:playsRoleIn frame:Text . 
  }
 
 == Mappings to DOLCE-Zero ==
 
-A linking between FrameNet frames and DOLCE-Zero classes, passing through noun synsets. Passing through adverb synsets, links between FrameNet frames and DOLCE-Zero Quality class can be accessed. Moreover, new quality subclasses might be discovered based on frames. Finally, a linking between FrameNet frames and Supersenses (lexical names), passing through verb synsets is also accessible. The following query passed through noun synset "juice" gets the FrameNet frames and DOLCE-Zero classes.
+A linking between FrameNet frames and DOLCE-Zero classes, passing through noun synsets. Passing through adverb synsets, links between FrameNet frames and DOLCE-Zero Quality class can be accessed. Moreover, new quality subclasses might be discovered based on frames. Finally, a linking between FrameNet frames and Supersenses (lexical names), passing through verb synsets is also accessible. 
+The named graphs that contains Framenet to D0 mappings can be retrieved firing the following query.
 
- PREFIX fn: <http://www.ontologydesignpatterns.org/ont/framenet/tbox/>
- PREFIX wn30: <http://www.ontologydesignpatterns.org/ont/wn/wn30/instances/>
+ SELECT DISTINCT ?g 
+ WHERE { 
+  GRAPH ?g {?g a ?o} 
+  FILTER (regex(str(?g),"fn2d0"))
+ }
+
+The following query passed through noun synset "juice" gets the FrameNet frames and DOLCE-Zero classes.
+
+ PREFIX fn2d0: <https://w3id.org/framester/fn2d0/>
+ PREFIX wn30instances: <https://w3id.org/framester/wn/wn30/instances/> 
+ PREFIX framester-data: <https://w3id.org/framester/data/> 
+
  SELECT DISTINCT ?frame ?dulclass
- FROM <http://www.ontologydesignpatterns.org/ont/framenet/fn2wn/fn2d0basenoun.ttl>
- WHERE { ?s fn:forSynset wn30:synset-juice-noun-1 .
- ?s fn:onFrame ?frame .
- ?s fn:hasFoundational ?dulclass .
+ WHERE { 
+  GRAPH framester-data:fn2d0basenoun {
+   ?s fn2d0:forSynset wn30instances:synset-juice-noun-1 .
+   ?s fn2d0:onFrame ?frame .
+   ?s fn2d0:hasFoundational ?dulclass .
+  }
  }
 
 == Mood Mappings ==
 
 A safe refactoring of DepecheMood lemmas as WordNet wordsenses. It keeps the mood mappings along with their scores. The scores are based on several different moods such as ANNOYED, AFRAID, AMUSED, ANGRY, DONT_CARE, HAPPY, INSPIRED, SAD. Following is the sample query getting all the synsets having happiness scores greater than 0.8.
-
+ PREFIX depmood: <https://w3id.org/framester/depechemood/depechemood2wn/> 
+ PREFIX skos: <http://www.w3.org/2004/02/skos/core#> 
+ PREFIX fn15schema:  <https://w3id.org/framester/framenet/tbox/>
  SELECT DISTINCT ?frame ?score 
  WHERE { 
- ?synset depmood:HAPPYscore ?score . 
- ?frame skos:closeMatch ?synset . 
- ?frame a fn15schema:Frame . 
- FILTER (?score > 0.8)
+  ?synset depmood:HAPPYscore ?score . 
+  ?frame skos:closeMatch ?synset . 
+  ?frame a fn15schema:Frame . 
+  FILTER (?score > 0.8)
  }
 == DeepKnowNet ==
 
 DeepKnowNet is a topic-model based on deep-learning. It assigns appropriate word senses to large sets of topically related words acquired from the web, named TSWEB. The following SPARQL query gets topical association for the frame "FEAR".
-
+ PREFIX fschema: <https://w3id.org/framester/schema/>
+ PREFIX skos: <http://www.w3.org/2004/02/skos/core#> 
+ PREFIX frame: <https://w3id.org/framester/framenet/abox/frame/> 
  SELECT DISTINCT ?topic ?frame ?synset
  WHERE { 
- ?topic deepknownet:topicallyAssociatedWith ?synset . 
- ?frame skos:closeMatch ?synset . 
- ?frame a fn15schema:Frame . 
- FILTER (?frame = <http://www.ontologydesignpatterns.org/ont/framenet/abox/frame/Fear>)
+  ?topic fschema:topicallyAssociatedWith ?synset . 
+  frame:Fear skos:closeMatch ?synset . 
  }
 
 == CURL commands for Accessing Word Frame Disambiguation API ==
