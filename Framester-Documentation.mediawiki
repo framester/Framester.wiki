@@ -9,7 +9,7 @@ Framester is organized in named graphs. Each named graph contains a meaningful s
   rdfs:comment """The core frame relations cloned from FrameNet 1.5.""" ;
   owl:versionInfo """1.0, 19-04-2016 by Aldo Gangemi""" .
 
-The triples of the file coreframerelations.ttl are Uploaded on the named graph framester-data:coreframerelations.
+This means that all the triples within the file coreframerelations.ttl are uploaded on the named graph framester-data:coreframerelations.
 
 == BabelNet to FrameNet Mappings ==
 
