@@ -134,3 +134,139 @@ DeepKnowNet is a topic-model based on deep-learning. It assigns appropriate word
 JSON output of the FrameNet frames tagged can be obtained by the following curl command:
 
  curl {URL-to-API} -d "data={Sentence}:{Profile}" -X PUT 
+
+Sample Command using Profile T:
+ curl https://lipn.univ-paris13.fr/framester/en/wfd_json/sentence -d "data=Tigers once ranged widely across Asia, from Turkey in the west to the eastern coast of Russia.:t" -X PUT
+
+Output:
+
+ {
+  "Tigers once ranged widely across Asia, from Turkey in the west to the eastern coast of Russia.": [
+    [
+      "word: Tigers", 
+      "position: 0-6", 
+      "bnsynset: http://babelnet.org/rdf/s00077225n", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: ranged", 
+      "position: 12-18", 
+      "bnsynset: http://babelnet.org/rdf/s00084145v", 
+      "frames: [u'https://w3id.org/framester/framenet/abox/frame/Cause_impact']", 
+      "profile: t"
+    ], 
+    [
+      "word: widely", 
+      "position: 19-25", 
+      "bnsynset: http://babelnet.org/rdf/s00117625r", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: Asia", 
+      "position: 33-37", 
+      "bnsynset: http://babelnet.org/rdf/s00006329n", 
+      "frames: [u'https://w3id.org/framester/framenet/abox/frame/Natural_features']", 
+      "profile: t"
+    ], 
+    [
+      "word: Turkey", 
+      "position: 44-50", 
+      "bnsynset: http://babelnet.org/rdf/s00067236n", 
+      "frames: [u'https://w3id.org/framester/framenet/abox/frame/Political_locales']", 
+      "profile: t"
+    ], 
+    [
+      "word: eastern", 
+      "position: 70-77", 
+      "bnsynset: http://babelnet.org/rdf/s00101967a", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: coast", 
+      "position: 78-83", 
+      "bnsynset: http://babelnet.org/rdf/s00020164n", 
+      "frames: [u'https://w3id.org/framester/framenet/abox/frame/Relational_natural_features']", 
+      "profile: t"
+    ], 
+    [
+      "word: once", 
+      "position: 7-11", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: across", 
+      "position: 26-32", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: Asia,", 
+      "position: 33-38", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: from", 
+      "position: 39-43", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: in", 
+      "position: 51-53", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: the", 
+      "position: 54-57", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: west", 
+      "position: 58-62", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: to", 
+      "position: 63-65", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: the", 
+      "position: 54-57", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: of", 
+      "position: 84-86", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ], 
+    [
+      "word: Russia", 
+      "position: 87-93", 
+      "bnsynset:  ", 
+      "frames: []", 
+      "profile: t"
+    ]
+  ]
+ }
