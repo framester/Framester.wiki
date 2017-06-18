@@ -72,10 +72,10 @@ The following query can be used to retieve the named graphs containing the Mappa
 Following is the query for retrieving DBpedia resources connected to the Frame "Text". 
  
  PREFIX fschema: <https://w3id.org/framester/schema/>
- PREFIX frame: <https://w3id.org/framester/framenet/abox/frame/> 
- SELECT DISTINCT ?frame ?dbr 
- WHERE { 
-  ?frame fschema:playsRoleIn frame:Text . 
+ PREFIX frame: <https://w3id.org/framester/framenet/abox/frame/>
+ SELECT DISTINCT ?frame
+ WHERE {
+ ?frame fschema:playsRoleIn frame:Text .
  }
 
 == Mappings to DOLCE-Zero ==
